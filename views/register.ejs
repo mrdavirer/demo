@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Регистрация - Пассажирам.РФ</title>
+    <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+    <div class="container">
+        <div class="card">
+            <h1> Регистрация</h1>
+            
+            <% if (error) { %>
+                <div class="error"><%= error %></div>
+            <% } %>
+            
+            <form method="POST" action="/register">
+                <input type="text" name="login" placeholder="Логин (мин 6 символов, латиница+цифры)" required>
+                <input type="password" name="password" placeholder="Пароль (мин 8 символов)" required>
+                <input type="text" name="full_name" placeholder="ФИО" required>
+                <input type="date" name="birth_date" placeholder="Дата рождения" required>
+                <input type="tel" name="phone" placeholder="Телефон" required>
+                <input type="email" name="email" placeholder="Email" required>
+                <button type="submit">Зарегистрироваться</button>
+            </form>
+            
+            <a href="/login" class="link">Уже есть аккаунт? Войти</a>
+        </div>
+    </div>
+</body>
+</html>

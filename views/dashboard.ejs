@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Личный кабинет - Пассажирам.РФ</title>
+    <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+    <div class="header">
+        <h1>👤 Личный кабинет</h1>
+        <div class="user-info">
+            <span><%= user.full_name %></span>
+            <a href="/logout" class="logout">Выйти</a>
+        </div>
+    </div>
+    
+    <div class="dashboard">
+        <div class="sidebar">
+            <a href="/new-application" class="btn-primary"> Новая заявка</a>
+        </div>
+        
+        <div class="main">
+            <h2>Мои заявки</h2>
+            <div class="applications-list">
+                <% if (applications.length === 0) { %>
+                    <p>У вас пока нет заявок</p>
+                <% } else { %>
+                    <% applications.forEach(app => { %>
+                        <div class="application-card">
+                            <div class="app-header">
+                                <strong><%= app.transport_type %></strong>
+                                <span class="status status-<%= app.status %>"><%= app.status %></span>
+                            </div>
+                            <div class="app-details">
+                                <div>Дата начала: <%= app.start_date %></div>
+                                <div> Оплата: <%= app.payment_method %></div>
+                                <div> Создана: <%= app.created_at %></div>
+                            </div>
+                            
+                            <% if (app.status === 'Обучение завершено') { %>
+                                <form method="POST" action="/review" class="review-form">
+                                    <input type="hidden" name="application_id" value="<%= app.id %>">
+                                    <textarea name="comment" placeholder="Ваш отзыв" required></textarea>
+                                    <button type="submit">Оставить отзыв</button>
+                                </form>
+                            <% } %>
+                        </div>
+                    <% }); %>
+                <% } %>
+            </div>
+            
+            <h2>Мои отзывы</h2>
+            <div class="reviews-list">
+                <% if (reviews.length === 0) { %>
+                    <p>Вы еще не оставляли отзывы</p>
+                <% } else { %>
+                    <% reviews.forEach(review => { %>
+                        <div class="review-card">
+                            <strong><%= review.transport_type %></strong>
+                            <p><%= review.comment %></p>
+                        </div>
+                    <% }); %>
+                <% } %>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Слайдер -->
+    <div class="slider-container">
+        <div class="slider">
+            <div class="slides">
+                <img src="https://via.placeholder.com/800x400/FF6B6B/white?text=Автобусы" alt="Автобус">
+                <img src="https://via.placeholder.com/800x400/4ECDC4/white?text=Электробусы" alt="Электробус">
+                <img src="https://via.placeholder.com/800x400/45B7D1/white?text=Трамваи" alt="Трамвай">
+                <img src="https://via.placeholder.com/800x400/96CEB4/white?text=Обучение" alt="Обучение">
+            </div>
+            <button class="prev">❮</button>
+            <button class="next">❯</button>
+        </div>
+    </div>
+    
+    <script>
+        let slideIndex = 0;
+        const slides = document.querySelectorAll('.slides img');
+        
+        function showSlides() {
+            slides.forEach((slide, i) => {
+                slide.style.display = i === slideIndex ? 'block' : 'none';
+            });
+        }
+        
+        function nextSlide() {
+            slideIndex = (slideIndex + 1) % slides.length;
+            showSlides();
+        }
+        
+        function prevSlide() {
+            slideIndex = (slideIndex - 1 + slides.length) % slides.length;
+            showSlides();
+        }
+        
+        document.querySelector('.next').addEventListener('click', nextSlide);
+        document.querySelector('.prev').addEventListener('click', prevSlide);
+        setInterval(nextSlide, 3000);
+        showSlides();
+    </script>
+</body>
+</html>

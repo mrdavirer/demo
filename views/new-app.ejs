@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Новая заявка - Пассажирам.РФ</title>
+    <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+    <div class="container">
+        <div class="card">
+            <h1>Заявка на обучение</h1>
+            
+            <% if (error) { %>
+                <div class="error"><%= error %></div>
+            <% } %>
+            
+            <form method="POST" action="/new-application">
+                <select name="transport_type" required>
+                    <option value="">Выберите вид транспорта</option>
+                    <option value="Автобус"> Автобус</option>
+                    <option value="Электробус">Электробус</option>
+                    <option value="Трамвай"> Трамвай</option>
+                </select>
+                
+                <input type="text" name="start_date" placeholder="Дата начала (ДД.ММ.ГГГГ)" pattern="\d{2}\.\d{2}\.\d{4}" required>
+                
+                <select name="payment_method" required>
+                    <option value="">Выберите способ оплаты</option>
+                    <option value="Наличные"> Наличные</option>
+                    <option value="Банковская карта"> Банковская карта</option>
+                    <option value="Безналичный расчет"> Безналичный расчет</option>
+                </select>
+                
+                <button type="submit">Отправить заявку</button>
+            </form>
+            
+            <a href="/dashboard" class="link">← Назад в личный кабинет</a>
+        </div>
+    </div>
+</body>
+</html>

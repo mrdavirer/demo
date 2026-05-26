@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Админ-панель - Пассажирам.РФ</title>
+    <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+    <div class="header">
+        <h1> Админ-панель</h1>
+        <div class="user-info">
+            <span>Администратор</span>
+            <a href="/logout" class="logout">Выйти</a>
+        </div>
+    </div>
+    
+    <div class="admin-container">
+        <h2>Управление заявками</h2>
+        
+        <div class="filters">
+            <form method="GET" action="/admin">
+                <select name="status" onchange="this.form.submit()">
+                    <option value="all" <%= filter === 'all' ? 'selected' : '' %>>Все заявки</option>
+                    <option value="Новая" <%= filter === 'Новая' ? 'selected' : '' %>>Новые</option>
+                    <option value="Идет обучение" <%= filter === 'Идет обучение' ? 'selected' : '' %>>Идет обучение</option>
+                    <option value="Обучение завершено" <%= filter === 'Обучение завершено' ? 'selected' : '' %>>Обучение завершено</option>
+                </select>
+            </form>
+        </div>
+        
+        <table class="admin-table">
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>ФИО</th>
+                    <th>Телефон</th>
+                    <th>Email</th>
+                    <th>Транспорт</th>
+                    <th>Дата начала</th>
+                    <th>Статус</th>
+                    <th>Действия</th>
+                </tr>
+            </thead>
+            <tbody>
+                <% applications.forEach(app => { %>
+                    <tr>
+                        <td><%= app.id %></td>
+                        <td><%= app.full_name %></td>
+                        <td><%= app.phone %></td>
+                        <td><%= app.email %></td>
+                        <td><%= app.transport_type %></td>
+                        <td><%= app.start_date %></td>
+                        <td class="status-<%= app.status %>"><%= app.status %></td>
+                        <td>
+                            <form method="POST" action="/admin/update-status" style="display:flex; gap:5px;">
+                                <input type="hidden" name="application_id" value="<%= app.id %>">
+                                <select name="status">
+                                    <option value="Новая" <%= app.status === 'Новая' ? 'selected' : '' %>>Новая</option>
+                                    <option value="Идет обучение" <%= app.status === 'Идет обучение' ? 'selected' : '' %>>Идет обучение</option>
+                                    <option value="Обучение завершено" <%= app.status === 'Обучение завершено' ? 'selected' : '' %>>Обучение завершено</option>
+                                </select>
+                                <button type="submit">Изменить</button>
+                            </form>
+                        </td>
+                    </tr>
+                <% }); %>
+            </tbody>
+        </table>
+    </div>
+</body>
+</html>
